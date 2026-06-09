@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan Trip Plan (Tokyo Base)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --ok: #065f46;
+      --ok-bg: #d1fae5;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb 50%, #3b82f6);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 2vw + 0.8rem, 2rem);
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.95;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.93rem;
+    }
+
+    .section {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .booking-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .booking-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.must {
+      color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .tag.soon {
+      color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    .days {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tab-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .day {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .day-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #f9fafb;
+    }
+
+    .day-header h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .day-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .timeline th,
+    .timeline td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .timeline th {
+      background: #f9fafb;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .timeline tr:last-child td,
+    .timeline tr:last-child th {
+      border-bottom: 0;
+    }
+
+    .transport {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .remark {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .places {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .place-btn {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .place-btn:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .preview {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: min(320px, calc(100vw - 32px));
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      display: none;
+      z-index: 40;
+    }
+
+    .preview.show { display: block; }
+
+    .preview img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      background: #f3f4f6;
+    }
+
+    .preview .content {
+      padding: 10px 12px;
+    }
+
+    .preview .title {
+      font-weight: 700;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .preview .desc {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .mobile-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .mobile-modal.show { display: flex; }
+
+    .mobile-card {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .mobile-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f3f4f6;
+    }
+
+    .mobile-card .content {
+      padding: 12px;
+    }
+
+    .close-btn {
+      border: 0;
+      background: #111827;
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 920px) {
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline {
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 14px; }
+      .day { overflow: hidden; }
+      .timeline,
+      .timeline tbody,
+      .timeline tr,
+      .timeline th,
+      .timeline td {
+        display: block;
+        width: 100%;
+      }
+      .timeline {
+        min-width: 0;
+        border-collapse: separate;
+      }
+      .timeline tr {
+        border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+      }
+      .timeline tr:last-child {
+        border-bottom: 0;
+      }
+      .timeline th,
+      .timeline td {
+        border-bottom: 0;
+        padding: 6px 12px;
+      }
+      .timeline th {
+        background: transparent;
+        font-size: 0.9rem;
+        color: #111827;
+        padding-top: 10px;
+      }
+      .timeline td:nth-of-type(1)::before,
+      .timeline td:nth-of-type(2)::before,
+      .timeline td:nth-of-type(3)::before {
+        display: inline-block;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-right: 6px;
+        font-weight: 600;
+      }
+      .timeline td:nth-of-type(1)::before { content: "กิจกรรม:"; }
+      .timeline td:nth-of-type(2)::before { content: "การเดินทาง:"; }
+      .timeline td:nth-of-type(3)::before { content: "หมายเหตุ:"; }
+      .preview { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>Japan Trip Plan (Tokyo Base) · 7 Days</h1>
+      <p>ช่วงแนะนำ 18-24 ต.ค. · ผู้เดินทาง 2 คน · โฟกัส Disney + ใบไม้เปลี่ยนสี + Fuji + Tokyo City</p>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>ที่พักหลัก</strong><br/>Ueno / Tokyo Station / Asakusa</div>
+        <div class="meta-item"><strong>งบประมาณ</strong><br/>40,000-50,000 THB / คน (ไม่รวมช้อปหนัก)</div>
+        <div class="meta-item"><strong>การเดินทางหลัก</strong><br/>JR + Tokyo Metro + Keisei/Toei + รถบัส</div>
+        <div class="meta-item"><strong>เป้าหมาย</strong><br/>ลดการย้ายโรงแรม, เดินทางเป็น day trip</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>สิ่งที่ควรจองล่วงหน้า (Remark คร่าวๆ)</h2>
+      <ul class="booking-list">
+        <li class="booking-item">
+          <span class="tag must">ควรจองก่อน</span>
+          <div><strong>ตั๋วเครื่องบิน BKK ↔ Tokyo</strong><br/>จองก่อน 2-4 เดือนเพื่อได้ราคาและไฟลท์ตรงที่เหมาะกับเวลาเดินทาง</div>
+        </li>
+        <li class="booking-item">
+          <span class="tag must">ควรจองก่อน</span>
+          <div><strong>โรงแรมโซน Ueno / Tokyo Station / Asakusa</strong><br/>จองก่อน 1-3 เดือน โดยเลือกใกล้สถานีเพื่อไป Disney และไป day trip ง่าย</div>
+        </li>
+        <li class="booking-item">
+          <span class="tag must">ควรจองก่อน</span>
+          <div><strong>Tokyo Disneyland / DisneySea</strong><br/>ต้องมี Park Ticket ล่วงหน้า และถ้าต้องการลดคิวให้ซื้อ Premier Access ในวันเข้า</div>
+        </li>
+        <li class="booking-item">
+          <span class="tag soon">แนะนำจอง</span>
+          <div><strong>รถไฟ Limited Express ไป Nikko</strong><br/>เช่น Tobu Limited Express (SPACIA X) ควรจองที่นั่งล่วงหน้าโดยเฉพาะวันเสาร์-อาทิตย์</div>
+        </li>
+        <li class="booking-item">
+          <span class="tag soon">แนะนำจอง</span>
+          <div><strong>Fuji Excursion หรือ Highway Bus ไป Kawaguchiko</strong><br/>ช่วงใบไม้เปลี่ยนสีที่นั่งเต็มเร็ว ควรจองล่วงหน้า 1-2 สัปดาห์ขึ้นไป</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Detailed Draft Itinerary</h2>
+      <div class="tab-controls" role="tablist" aria-label="Itinerary options">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="option1" id="tab-option1" data-tab-target="option1">Option 1 (7 Days)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="option2" id="tab-option2" data-tab-target="option2">Option 2 (6 Days)</button>
+      </div>
+
+      <div id="option1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-option1">
+        <div class="days">
+          <article class="day">
+            <div class="day-header">
+              <h3>Day 1 · Red-eye Flight + ฝากกระเป๋า + เที่ยวเบาๆ ในโตเกียว</h3>
+              <p>กรอบเวลาโดยรวม: 00:30-22:00</p>
+            </div>
+            <table class="timeline"><tbody>
+              <tr><th>00:30-08:00</th><td>BKK → Tokyo (Red-eye)</td><td><span class="transport">เครื่องบิน</span></td><td>ถึงเช้า ฝากกระเป๋าแล้วเริ่มเที่ยวได้</td></tr>
+              <tr><th>08:30-10:00</th><td>สนามบิน → โรงแรม</td><td><span class="transport">JR / Keisei + Metro</span></td><td>ฝากกระเป๋าที่โรงแรม</td></tr>
+              <tr><th>10:30-17:00</th><td>Asakusa / Ueno / Tokyo Station</td><td><span class="transport">รถไฟท้องถิ่น + เดิน</span></td><td>เบาๆ หลังลงเครื่อง</td></tr>
+              <tr><th>17:30-22:00</th><td>เช็กอินจริง + พัก</td><td><span class="transport">รถไฟท้องถิ่น</span></td><td>นอนเร็ว</td></tr>
+            </tbody></table>
+            <div class="places">
+              <button class="place-btn" data-title="Asakusa" data-desc="ย่านเก่าเดินง่ายวันแรก" data-wiki="Asakusa" data-img="https://source.unsplash.com/1200x800/?asakusa,tokyo">Asakusa</button>
+              <button class="place-btn" data-title="Ueno" data-desc="โซนสะดวกสำหรับพักและต่อรถ" data-wiki="Ueno" data-img="https://source.unsplash.com/1200x800/?ueno,tokyo">Ueno</button>
+            </div>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 2 · Tokyo Disneyland</h3><p>07:00-22:30</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>07:00-08:00</th><td>โรงแรม → Maihama</td><td><span class="transport">JR</span></td><td>เตรียม QR ตั๋ว</td></tr>
+              <tr><th>08:30-20:30</th><td>เที่ยว Disneyland เต็มวัน</td><td><span class="transport">เดิน</span></td><td>Premier Access แนะนำจองแต่เช้า</td></tr>
+              <tr><th>20:30-22:30</th><td>กลับโรงแรม</td><td><span class="transport">JR</span></td><td>พัก</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 3 · Tokyo DisneySea</h3><p>07:30-22:30</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>07:30-08:30</th><td>ไป DisneySea</td><td><span class="transport">JR + Resort Line</span></td><td>เข้าก่อนเปิด</td></tr>
+              <tr><th>09:00-20:30</th><td>เที่ยว DisneySea เต็มวัน</td><td><span class="transport">เดิน</span></td><td>จัดโซนก่อน-หลัง</td></tr>
+              <tr><th>20:30-22:30</th><td>กลับโตเกียว</td><td><span class="transport">JR</span></td><td>เตรียมขึ้น Fuji วันถัดไป</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header">
+              <h3>Day 4 · Kawaguchiko (ค้าง 1 คืน เรียวกัง+ออนเซ็น)</h3>
+              <p>06:30-22:00</p>
+            </div>
+            <table class="timeline"><tbody>
+              <tr><th>06:30-08:30</th><td>Tokyo → Kawaguchiko</td><td><span class="transport">Fuji Excursion / Highway Bus</span></td><td>ควรจองที่นั่งล่วงหน้า</td></tr>
+              <tr><th>09:00-16:30</th><td>Chureito + Oishi Park + Lake Kawaguchi</td><td><span class="transport">รถบัสท้องถิ่น + เดิน</span></td><td>เน้นวิวฟูจิ+ใบไม้เปลี่ยนสี</td></tr>
+              <tr><th>17:00-22:00</th><td>เช็กอินเรียวกัง + ออนเซ็น + ดินเนอร์</td><td><span class="transport">แท็กซี่สั้นๆ/เดิน</span></td><td>มื้อไคเซกิแนะนำจองพร้อมห้องพัก</td></tr>
+            </tbody></table>
+            <div class="places">
+              <button class="place-btn" data-title="Kawaguchiko" data-desc="จุดพักเรียวกังวิวฟูจิยอดนิยม" data-wiki="Lake_Kawaguchi" data-img="https://source.unsplash.com/1200x800/?kawaguchiko,fuji">Kawaguchiko</button>
+              <button class="place-btn" data-title="Chureito Pagoda" data-desc="จุดถ่ายภาพฟูจิคลาสสิก" data-wiki="Chureito_Pagoda" data-img="https://source.unsplash.com/1200x800/?chureito,pagoda,fuji">Chureito</button>
+            </div>
+          </article>
+
+          <article class="day">
+            <div class="day-header">
+              <h3>Day 5 · เดินทางต่อ Kawaguchiko → Nikko (ไม่กลับโตเกียวก่อน)</h3>
+              <p>07:00-21:00</p>
+            </div>
+            <table class="timeline"><tbody>
+              <tr><th>07:00-12:30</th><td>Kawaguchiko → Omiya/Utsunomiya → Nikko</td><td><span class="transport">รถบัส/รถไฟ JR + Tobu</span><div class="remark">ต่อหลายช่วง ใช้เวลานาน</div></td><td>ควรล็อกช่วงเวลาเดินทางไว้ล่วงหน้า</td></tr>
+              <tr><th>13:00-17:30</th><td>Lake Chuzenji / Kegon Falls</td><td><span class="transport">Tobu Bus + เดิน</span></td><td>โฟกัส foliage รอบบ่าย</td></tr>
+              <tr><th>18:00-21:00</th><td>Nikko → Tokyo</td><td><span class="transport">Limited Express</span></td><td>จองขากลับล่วงหน้า</td></tr>
+            </tbody></table>
+            <div class="places">
+              <button class="place-btn" data-title="Lake Chuzenji" data-desc="ใบไม้เปลี่ยนสีเด่นใน Nikko" data-wiki="Lake_Ch%C5%ABzenji" data-img="https://source.unsplash.com/1200x800/?nikko,lake,autumn">Lake Chuzenji</button>
+              <button class="place-btn" data-title="Kegon Falls" data-desc="น้ำตกหลักของ Nikko" data-wiki="Kegon_Falls" data-img="https://source.unsplash.com/1200x800/?nikko,waterfall">Kegon Falls</button>
+            </div>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 6 · Tokyo City / Anime / Shopping</h3><p>09:00-22:00</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>09:00-12:00</th><td>Asakusa + Senso-ji</td><td><span class="transport">Metro/Toei</span></td><td>เดินชิล</td></tr>
+              <tr><th>13:00-17:00</th><td>Akihabara / Kanda</td><td><span class="transport">JR</span></td><td>โซนอนิเมะ</td></tr>
+              <tr><th>18:00-22:00</th><td>Shinjuku / Tokyo Sta.</td><td><span class="transport">JR/Metro</span></td><td>เก็บของฝาก</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 7 · Free Time + Return Flight</h3><p>09:00-23:30</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>09:00-16:30</th><td>เช็กเอาต์ ฝากกระเป๋า + ฟรีไทม์</td><td><span class="transport">รถไฟท้องถิ่น</span></td><td>ใกล้โซนไปสนามบิน</td></tr>
+              <tr><th>16:30-18:30</th><td>โรงแรม → สนามบิน</td><td><span class="transport">JR/Keisei/Keikyu</span></td><td>เผื่อเวลา check-in 3 ชม.</td></tr>
+              <tr><th>19:30-23:30</th><td>Tokyo → Bangkok</td><td><span class="transport">เครื่องบิน</span></td><td>จบทริป</td></tr>
+            </tbody></table>
+          </article>
+        </div>
+      </div>
+
+      <div id="option2" class="tab-panel" role="tabpanel" aria-labelledby="tab-option2">
+        <div class="days">
+          <article class="day">
+            <div class="day-header"><h3>Day 1 · Red-eye Flight + ฝากกระเป๋า + เที่ยวเบาๆ โตเกียว</h3><p>00:30-22:00</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>00:30-08:00</th><td>BKK → Tokyo</td><td><span class="transport">เครื่องบิน</span></td><td>ถึงเช้า เริ่มเที่ยวได้</td></tr>
+              <tr><th>08:30-17:00</th><td>เข้าเมือง + ฝากกระเป๋า + เที่ยวรอบเมือง</td><td><span class="transport">JR/Metro</span></td><td>Asakusa/Ueno/Tokyo Sta.</td></tr>
+              <tr><th>17:30-22:00</th><td>เช็กอิน + พัก</td><td><span class="transport">รถไฟท้องถิ่น</span></td><td>เตรียม Disney</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 2 · Tokyo Disneyland</h3><p>07:00-22:30</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>07:00-22:30</th><td>Disneyland เต็มวัน + เดินทางไปกลับ</td><td><span class="transport">JR + เดิน</span></td><td>Premier Access แนะนำ</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 3 · Tokyo DisneySea</h3><p>07:30-22:30</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>07:30-22:30</th><td>DisneySea เต็มวัน + เดินทางไปกลับ</td><td><span class="transport">JR + Resort Line</span></td><td>กลับพักโตเกียว</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header">
+              <h3>Day 4 · Kawaguchiko (ค้าง 1 คืน เรียวกัง+ออนเซ็น)</h3>
+              <p>06:30-22:00 · โฟกัสดูใบไม้เปลี่ยนสีรอบทะเลสาบ</p>
+            </div>
+            <table class="timeline"><tbody>
+              <tr><th>06:30-08:30</th><td>Tokyo → Kawaguchiko</td><td><span class="transport">Fuji Excursion / Highway Bus</span></td><td>ควรจองล่วงหน้า</td></tr>
+              <tr><th>09:00-10:30</th><td>Momiji Corridor (Maple Corridor)</td><td><span class="transport">Retro Bus + เดิน</span></td><td>ทางเดินอุโมงค์เมเปิล จุดหลักของใบไม้เปลี่ยนสี</td></tr>
+              <tr><th>10:45-12:00</th><td>Nagasaki Park (ริม Lake Kawaguchi ฝั่งเหนือ)</td><td><span class="transport">รถบัสท้องถิ่น + เดิน</span></td><td>เห็นสีใบไม้ + วิวฟูจิ/ทะเลสาบพร้อมกัน</td></tr>
+              <tr><th>13:00-14:30</th><td>Oishi Park</td><td><span class="transport">Retro Bus</span></td><td>จุดถ่ายรูปยอดนิยม แนวดอกไม้/ใบไม้ริมทะเลสาบ</td></tr>
+              <tr><th>15:00-16:30</th><td>Yagizaki Park หรือ Ubuyagasaki (เลือกตามสภาพอากาศ)</td><td><span class="transport">รถบัสท้องถิ่น + เดิน</span></td><td>จุดสำรองสำหรับชมสีใบไม้ช่วงเย็น</td></tr>
+              <tr><th>17:00-22:00</th><td>เรียวกัง + ออนเซ็น</td><td><span class="transport">เดิน/แท็กซี่สั้นๆ</span></td><td>พักฟื้นยาว</td></tr>
+            </tbody></table>
+            <div class="places">
+              <button class="place-btn" data-title="Momiji Corridor" data-desc="จุดใบไม้เปลี่ยนสีเด่นของ Kawaguchiko" data-wiki="" data-img="https://en.japaholic.com/wp-content/uploads/2025/12/2019_09_a00667_KV-1024x555.jpg">Momiji Corridor</button>
+              <button class="place-btn" data-title="Oishi Park" data-desc="จุดชมวิวฟูจิและสีใบไม้ริมทะเลสาบ" data-wiki="" data-img="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=375,height=375,dpr=2/tour_img/ccec6d79a570d5f321bfd80a513643a4c787fa9c6829423d126b1ce1495b9dfc.png">Oishi Park</button>
+              <button class="place-btn" data-title="Nagasaki Park (Kawaguchiko)" data-desc="สวนริมน้ำเงียบๆ เหมาะดูใบไม้และวิวฟูจิ" data-wiki="" data-img="https://source.unsplash.com/1200x800/?kawaguchiko,autumn,park">Nagasaki Park</button>
+              <button class="place-btn" data-title="Yagizaki Park" data-desc="สวนริมทะเลสาบที่เดินง่ายช่วงบ่าย" data-wiki="" data-img="https://source.unsplash.com/1200x800/?lake,kawaguchiko,autumn">Yagizaki Park</button>
+            </div>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 5 · Kawaguchiko Morning View → กลับ Tokyo City</h3><p>07:00-22:00</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>07:00-10:00</th><td>เที่ยวเช้าแถวทะเลสาบ/คาเฟ่วิวฟูจิ</td><td><span class="transport">รถบัสท้องถิ่น + เดิน</span></td><td>เก็บภาพช่วงเช้า</td></tr>
+              <tr><th>10:30-12:30</th><td>Kawaguchiko → Tokyo</td><td><span class="transport">Fuji Excursion / Bus</span></td><td>รอบเที่ยงกลับเมือง</td></tr>
+              <tr><th>14:00-22:00</th><td>Tokyo City: Akihabara / Shinjuku</td><td><span class="transport">JR/Metro</span></td><td>ช้อปและอาหารเย็น</td></tr>
+            </tbody></table>
+          </article>
+
+          <article class="day">
+            <div class="day-header"><h3>Day 6 · Return Flight (ลดไป 1 วัน)</h3><p>09:00-23:30</p></div>
+            <table class="timeline"><tbody>
+              <tr><th>09:00-16:30</th><td>เช็กเอาต์ ฝากกระเป๋า + ฟรีไทม์สั้นๆ</td><td><span class="transport">รถไฟท้องถิ่น</span></td><td>อยู่โซนเดินทางสนามบินง่าย</td></tr>
+              <tr><th>16:30-18:30</th><td>ไปสนามบิน</td><td><span class="transport">JR/Keisei/Keikyu</span></td><td>เผื่อเวลา check-in</td></tr>
+              <tr><th>19:30-23:30</th><td>Tokyo → Bangkok</td><td><span class="transport">เครื่องบิน</span></td><td>จบทริป 6 วัน</td></tr>
+            </tbody></table>
+            <div class="places">
+              <button class="place-btn" data-title="Narita / Haneda" data-desc="ตรวจ terminal ให้ตรงกับสายการบินก่อนเดินทาง" data-wiki="Tokyo_International_Airport" data-img="https://source.unsplash.com/1200x800/?haneda,airport,japan">Narita/Haneda</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="preview" class="preview" aria-live="polite">
+    <img id="previewImage" src="" alt="ตัวอย่างสถานที่" />
+    <div class="content">
+      <p class="title" id="previewTitle">สถานที่</p>
+      <p class="desc" id="previewDesc">แตะหรือเลื่อนเมาส์บนชื่อสถานที่เพื่อแสดงรูปตัวอย่าง</p>
+    </div>
+  </aside>
+
+  <div id="mobileModal" class="mobile-modal" aria-hidden="true">
+    <div class="mobile-card">
+      <img id="mobileImage" src="" alt="ตัวอย่างสถานที่" />
+      <div class="content">
+        <p class="title" id="mobileTitle"></p>
+        <p class="desc" id="mobileDesc"></p>
+        <button id="closeModal" class="close-btn" type="button">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const preview = document.getElementById('preview');
+    const previewImage = document.getElementById('previewImage');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDesc = document.getElementById('previewDesc');
+    const modal = document.getElementById('mobileModal');
+    const mobileImage = document.getElementById('mobileImage');
+    const mobileTitle = document.getElementById('mobileTitle');
+    const mobileDesc = document.getElementById('mobileDesc');
+    const closeModal = document.getElementById('closeModal');
+    const placeButtons = document.querySelectorAll('.place-btn');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const imageCache = new Map();
+    const FALLBACK_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Tokyo_Montage_2015.jpg/1280px-Tokyo_Montage_2015.jpg';
+    let previewRequestId = 0;
+    let mobileRequestId = 0;
+
+    function isMobile() {
+      return window.matchMedia('(max-width: 760px)').matches;
+    }
+
+    function setImageWithFallback(imageElement, url) {
+      imageElement.onerror = () => {
+        imageElement.onerror = null;
+        imageElement.src = FALLBACK_IMAGE;
+      };
+      imageElement.src = url || FALLBACK_IMAGE;
+    }
+
+    async function fetchWikipediaImage(pageTitle) {
+      if (!pageTitle) return null;
+      const normalizedTitle = decodeURIComponent(pageTitle);
+      if (imageCache.has(normalizedTitle)) return imageCache.get(normalizedTitle);
+
+      try {
+        const endpoint = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(normalizedTitle)}`;
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error('wiki image not found');
+        const json = await response.json();
+        const imageUrl = json?.thumbnail?.source || json?.originalimage?.source || null;
+        imageCache.set(normalizedTitle, imageUrl);
+        return imageUrl;
+      } catch {
+        imageCache.set(normalizedTitle, null);
+        return null;
+      }
+    }
+
+    async function resolveImage(target) {
+      const { wiki, img } = target.dataset;
+      const wikiImage = await fetchWikipediaImage(wiki);
+      return wikiImage || img || FALLBACK_IMAGE;
+    }
+
+    async function fillPreview(target) {
+      const requestId = ++previewRequestId;
+      const { title, desc } = target.dataset;
+      previewTitle.textContent = title;
+      previewDesc.textContent = desc;
+      setImageWithFallback(previewImage, FALLBACK_IMAGE);
+
+      const resolvedImage = await resolveImage(target);
+      if (requestId !== previewRequestId) return;
+      setImageWithFallback(previewImage, resolvedImage);
+    }
+
+    async function openDesktopPreview(target) {
+      fillPreview(target);
+      preview.classList.add('show');
+    }
+
+    function closeDesktopPreview() {
+      preview.classList.remove('show');
+    }
+
+    async function openMobileModal(target) {
+      const requestId = ++mobileRequestId;
+      const { title, desc } = target.dataset;
+      mobileTitle.textContent = title;
+      mobileDesc.textContent = desc;
+      setImageWithFallback(mobileImage, FALLBACK_IMAGE);
+
+      const resolvedImage = await resolveImage(target);
+      if (requestId !== mobileRequestId) return;
+      setImageWithFallback(mobileImage, resolvedImage);
+
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMobileModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.tabTarget;
+        tabButtons.forEach((btn) => {
+          const isActive = btn === button;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        tabPanels.forEach((panel) => {
+          const isActive = panel.id === targetId;
+          panel.classList.toggle('active', isActive);
+        });
+
+        closeDesktopPreview();
+        closeMobileModal();
+      });
+    });
+
+    placeButtons.forEach((button) => {
+      button.addEventListener('mouseenter', () => {
+        if (!isMobile()) openDesktopPreview(button);
+      });
+
+      button.addEventListener('focus', () => {
+        if (!isMobile()) openDesktopPreview(button);
+      });
+
+      button.addEventListener('mouseleave', () => {
+        if (!isMobile()) closeDesktopPreview();
+      });
+
+      button.addEventListener('blur', () => {
+        if (!isMobile()) closeDesktopPreview();
+      });
+
+      button.addEventListener('click', () => {
+        if (isMobile()) {
+          openMobileModal(button);
+        } else {
+          openDesktopPreview(button);
+        }
+      });
+    });
+
+    closeModal.addEventListener('click', closeMobileModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeMobileModal();
+    });
+
+    window.addEventListener('resize', () => {
+      if (isMobile()) closeDesktopPreview();
+      else closeMobileModal();
+    });
+  </script>
+</body>
+</html>
